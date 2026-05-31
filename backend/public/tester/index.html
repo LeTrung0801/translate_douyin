@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AppDouyin API Tester</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>AppDouyin API Tester</h1>
+      <p>Web test nhanh cho backend trước khi nối Flutter mobile.</p>
+    </div>
+    <div class="status-pill" id="serverStatus">Chưa kiểm tra</div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <div class="section-title">
+        <span>Backend</span>
+        <button id="checkServerBtn" type="button">Kiểm tra</button>
+      </div>
+      <label>
+        Base URL
+        <input id="baseUrl" type="url" value="http://localhost:8000/api">
+      </label>
+
+      <div class="section-title">
+        <span>Live Session</span>
+        <button id="startLiveBtn" type="button">Start</button>
+      </div>
+      <label>
+        Tiêu đề
+        <input id="liveTitle" type="text" value="Douyin Live - Test">
+      </label>
+      <label>
+        Nguồn
+        <select id="sourceType">
+          <option value="douyin">Douyin</option>
+          <option value="xiaohongshu">Xiaohongshu</option>
+          <option value="youtube">YouTube</option>
+          <option value="tiktok">TikTok</option>
+        </select>
+      </label>
+      <label>
+        Session ID
+        <input id="sessionId" type="number" placeholder="Tự fill sau khi Start">
+      </label>
+      <div class="button-row">
+        <button id="sendAudioBtn" type="button">Gửi audio giả</button>
+        <button id="stopLiveBtn" type="button">Stop</button>
+      </div>
+
+      <div class="section-title">
+        <span>Vocabulary</span>
+        <button id="loadVocabularyBtn" type="button">Load</button>
+      </div>
+      <label>
+        Keyword
+        <input id="keyword" type="text" placeholder="保暖">
+      </label>
+      <div class="button-row">
+        <button id="storeVocabularyBtn" type="button">Tạo từ test</button>
+        <button id="storeFlashcardBtn" type="button">Lưu flashcard</button>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Realtime subtitle preview</p>
+          <h2 id="zhText">这个衣服特别保暖</h2>
+          <p id="viText">Chiếc áo này giữ ấm rất tốt.</p>
+        </div>
+        <div class="meter">
+          <span>96%</span>
+          <small>confidence</small>
+        </div>
+      </div>
+
+      <div class="grid">
+        <section class="panel">
+          <div class="section-title">
+            <span>Vocabulary</span>
+            <button id="clearVocabBtn" type="button">Clear</button>
+          </div>
+          <div id="vocabularyList" class="list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-title">
+            <span>API Response</span>
+            <button id="clearLogBtn" type="button">Clear</button>
+          </div>
+          <pre id="responseLog">{}</pre>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: appdouyin-mysql
+    environment:
+      MYSQL_DATABASE: appdouyin
+      MYSQL_USER: appdouyin
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  redis:
+    image: redis:7-alpine
+    container_name: appdouyin-redis
+    ports:
+      - "6379:6379"
+
+  minio:
+    image: minio/minio:latest
+    container_name: appdouyin-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: appdouyin
+      MINIO_ROOT_PASSWORD: appdouyin-secret
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+
+volumes:
+  mysql_data:
+  minio_data:
